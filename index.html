@@ -18,36 +18,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --paper:#efeee8; --ink:#171a19; --violet:#574ae0; --chart:#d0dc94; --line:#d3d3cd; --muted:#4d514e; --pad:max(clamp(20px,5vw,64px), calc((100vw - 1160px) / 2)); }
+    :root { --paper:#efeee8; --ink:#171a19; --accent:#454f1a; --chart:#d0dc94; --line:#d3d3cd; --muted:#4d514e; --pad:max(clamp(20px,5vw,64px), calc((100vw - 1160px) / 2)); }
     * { box-sizing: border-box; }
     html.dark-edge { background:var(--ink); } /* rubber-band past the dark footer shows ink, not paper */
     body { margin:0; background:var(--paper); color:var(--ink); font:400 17px/1.6 'Inter Tight',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
-    a:focus-visible { outline:2px solid var(--violet); outline-offset:4px; }
-    ::selection { background:var(--violet); color:#fff; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    ::selection { background:var(--accent); color:#fff; }
     .cap { font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; }
     .serif { font-family:'Instrument Serif',serif; font-weight:400; }
     header { position:absolute; inset:0 0 auto; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:24px var(--pad); }
     header nav { display:flex; gap:clamp(16px,3vw,36px); }
-    header nav a:hover { color:var(--violet); }
-    .hero { position:relative; height:100svh; min-height:600px; max-height:980px; overflow:hidden; }
-    /* RemoteRF rack photo as a feathered, desaturated backdrop under the beam */
-    .hero-photos::before { content:""; position:absolute; pointer-events:none; filter:grayscale(1) contrast(1.15); }
-    .hero-photos::before { top:0; bottom:0; right:0; width:60%; background:url(assets/remoterf-rack.jpg) 0% 75% / 110% auto no-repeat; opacity:.32;
+    header nav a:hover { color:var(--accent); }
+    .hero { position:relative; overflow:hidden; min-height:min(84svh,820px); display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; align-items:end; padding:clamp(112px,16vh,168px) var(--pad) clamp(56px,9vh,96px); }
+    /* RemoteRF rack photo as a feathered, desaturated backdrop on the right */
+    .hero-bg { position:absolute; top:0; bottom:0; right:0; width:60%; pointer-events:none; background:url(assets/remoterf-rack.jpg) 0% 75% / 110% auto no-repeat; filter:grayscale(1) contrast(1.15); opacity:.32; mix-blend-mode:multiply;
       -webkit-mask-image:radial-gradient(ellipse 48% 52% at 58% 46%, #000 15%, transparent 100%); mask-image:radial-gradient(ellipse 48% 52% at 58% 46%, #000 15%, transparent 100%); }
-    .hero-text { position:absolute; left:var(--pad); right:var(--pad); bottom:clamp(28px,6vh,64px); z-index:2; pointer-events:none; }
-    h1 { font:400 clamp(56px,9vw,148px)/.9 'Instrument Serif',serif; letter-spacing:-.035em; margin:0 0 clamp(24px,4vh,40px); }
-    h1 em { color:var(--violet); }
-    .hero-foot { display:flex; justify-content:space-between; align-items:end; gap:24px; border-top:1px solid var(--ink); padding-top:16px; }
-    .hero-foot p { margin:0; max-width:40ch; }
-    .hero-foot .intro { max-width:none; }
-    .hero-foot .intro .cap { display:block; color:var(--violet); margin-bottom:10px; }
-    .hero-foot .intro p { margin:0; max-width:none; font-size:clamp(16px,1.5vw,20px); line-height:1.4; letter-spacing:-.01em; }
-    .hero-foot .intro .advisor { margin-top:10px; font-size:13px; line-height:1.4; color:var(--muted); }
-    .advisor a { pointer-events:auto; }
-    .advisor a:hover { color:var(--violet); }
-    .legend { font-size:11px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
-    .sec { padding:clamp(64px,9vw,112px) var(--pad) 0; }
+    .hero-text { position:relative; z-index:1; max-width:min(34em, 55%); }
+    .legend { position:absolute; right:var(--pad); bottom:calc(clamp(16px,3vh,32px) + 11px); z-index:1; font-size:11px; color:var(--muted); }
+    .scroll-cue { position:absolute; left:50%; bottom:clamp(16px,3vh,32px); z-index:1; display:grid; place-items:center; width:36px; height:36px; margin-left:-18px; color:var(--muted); opacity:.45; font-size:14px; pointer-events:none; }
+    .scroll-cue[hidden] { display:none; }
+    .hero-top { display:flex; align-items:center; gap:clamp(20px,3vw,36px); margin-bottom:clamp(24px,3vw,36px); }
+    .hero .kicker { display:block; color:var(--accent); margin-bottom:12px; }
+    h1 { font:400 clamp(52px,6vw,96px)/.92 'Instrument Serif',serif; letter-spacing:-.03em; margin:0; }
+    .hero .lead { margin:0; font-size:clamp(18px,1.5vw,20px); line-height:1.5; letter-spacing:-.01em; text-wrap:balance; }
+    .hero .lead + .lead { margin-top:.9em; }
+    .hero .lead a { color:var(--accent); font-weight:500; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; text-decoration-color:color-mix(in srgb, var(--accent) 35%, transparent); }
+    .hero .lead a:hover { text-decoration-color:currentColor; }
+    .headshot { flex:none; display:block; width:clamp(88px,10vw,136px); aspect-ratio:1; object-fit:cover; border-radius:50%; }
+    .sec { padding:clamp(48px,6vw,80px) var(--pad) 0; }
     .sec-head { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--ink); padding-bottom:12px; margin-bottom:8px; }
     .sec-head h2 { font:400 clamp(34px,4vw,48px)/1 'Instrument Serif',serif; letter-spacing:-.02em; margin:0; }
     .sec-head span { color:var(--muted); font-size:14px; }
@@ -62,10 +61,10 @@
     .row .desc .facts dd { margin:0; color:var(--ink); }
     .row .desc .note { margin-top:18px; font-size:15px; font-style:italic; }
     .row > .cap { grid-area:m; align-self:start; color:var(--muted); }
-    a.row:hover h3 { color:var(--violet); }
+    a.row:hover h3 { color:var(--accent); }
     .row:has(+ .stats) { border-bottom:0; padding-bottom:0; }
     .stats { display:grid; grid-template-columns:repeat(4,auto); justify-content:start; gap:48px; padding:28px 0 28px calc((100% - 32px) / 2.5 + 32px); border-bottom:1px solid var(--line); }
-    .stats b { display:block; margin-bottom:6px; font:400 clamp(32px,3.4vw,44px)/1 'Instrument Serif',serif; color:var(--violet); }
+    .stats b { display:block; margin-bottom:6px; font:400 clamp(32px,3.4vw,44px)/1 'Instrument Serif',serif; color:var(--accent); }
     .stats span { color:var(--muted); font-size:15px; }
     .pub { display:grid; grid-template-columns:3ch 1fr auto; gap:20px; padding:28px 0; border-bottom:1px solid var(--line); }
     .pub > .n { color:var(--muted); padding-top:4px; }
@@ -73,9 +72,9 @@
     .pub p { margin:0; color:var(--muted); max-width:70ch; }
     .pub p strong { color:var(--ink); font-weight:600; }
     .pub .links { margin-top:10px; }
-    .pub .links a { color:var(--violet); border-bottom:1px solid; }
+    .pub .links a { color:var(--accent); border-bottom:1px solid; }
     .tag { align-self:start; justify-self:start; color:var(--muted); font-size:14px; white-space:nowrap; }
-    .tag.on { color:var(--violet); }
+    .tag.on { color:var(--accent); }
     .award { display:grid; grid-template-columns:11ch minmax(0,1fr) minmax(0,1.2fr); gap:6px 32px; align-items:baseline; padding:20px 0; border-bottom:1px solid var(--line); }
     .award .cap { color:var(--muted); }
     .award h3 { font:600 17px/1.4 'Inter Tight',sans-serif; margin:0; }
@@ -83,17 +82,18 @@
     .about { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:32px; padding-bottom:clamp(64px,9vw,112px); }
     .about .sec-head { grid-column:1 / -1; }
     .about .lede { font:400 clamp(24px,2.4vw,32px)/1.3 'Instrument Serif',serif; margin:16px 0 0; }
-    .about .lede em { color:var(--violet); }
+    .about .lede em { color:var(--accent); }
     .about dl { grid-column:1 / -1; display:grid; grid-template-columns:11ch minmax(0,70ch); gap:14px 24px; margin:0; }
     .about dt { color:var(--muted); padding-top:2px; }
     .about dd { margin:0; }
     .project { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:clamp(28px,4vw,64px); padding:clamp(40px,5vw,64px) 0; border-bottom:1px solid var(--line); align-items:start; }
+    .project:last-child { padding-bottom:0; border-bottom:0; }
     .project .shot { display:block; }
     .project .shot img { display:block; width:100%; height:auto; border:1px solid var(--line); background:#fff; box-shadow:0 18px 40px -26px rgba(23,26,25,.4); transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
-    .project .shot:hover img { transform:translateY(-6px); box-shadow:0 30px 50px -28px rgba(87,74,224,.5); }
-    .project .shot .cap { display:block; margin-top:12px; color:var(--violet); }
+    .project .shot:hover img { transform:translateY(-6px); box-shadow:0 30px 50px -28px rgba(69,79,26,.5); }
+    .project .shot .cap { display:block; margin-top:12px; color:var(--accent); }
     .project .info > .cap { color:var(--muted); }
-    .project .info > .cap a:hover { color:var(--violet); }
+    .project .info > .cap a:hover { color:var(--accent); }
     .project h3 { font:400 clamp(34px,4vw,52px)/1 'Instrument Serif',serif; letter-spacing:-.02em; margin:14px 0 18px; }    .project .info > p { margin:0 0 24px; color:var(--muted); max-width:60ch; }
     .project .stats { margin:0 0 28px; padding:0; border:0; grid-template-columns:repeat(3,auto); justify-content:start; gap:40px; }
     .project .papers { border-top:1px solid var(--line); }
@@ -107,13 +107,13 @@
     .game-card { display:block; }
     .game-card .media { aspect-ratio:16/9; overflow:hidden; border:1px solid var(--line); background:var(--ink); box-shadow:0 18px 40px -26px rgba(23,26,25,.4); transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
     .game-card .media img { display:block; width:100%; height:100%; object-fit:cover; }
-    .game-card:hover .media { transform:translateY(-6px); box-shadow:0 30px 50px -28px rgba(87,74,224,.5); }
+    .game-card:hover .media { transform:translateY(-6px); box-shadow:0 30px 50px -28px rgba(69,79,26,.5); }
     .game-meta { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding-top:16px; }
     .game-meta h4 { font:400 clamp(24px,2.4vw,32px)/1 'Instrument Serif',serif; letter-spacing:-.01em; margin:0 0 8px; transition:color .2s; }
     .game-meta .cap { color:var(--muted); }
-    .game-card:hover h4 { color:var(--violet); }
+    .game-card:hover h4 { color:var(--accent); }
     .game-meta .num { text-align:right; }
-    .game-meta .num b { display:block; font:400 clamp(28px,3vw,40px)/1 'Instrument Serif',serif; color:var(--violet); }
+    .game-meta .num b { display:block; font:400 clamp(28px,3vw,40px)/1 'Instrument Serif',serif; color:var(--accent); }
     .game-meta .num span { color:var(--muted); font-size:14px; }
     .contact { background:var(--ink); color:var(--paper); padding:clamp(56px,8vw,96px) var(--pad) 28px; }
     .contact-links { display:flex; flex-wrap:wrap; gap:12px 40px; padding-bottom:48px; font-size:19px; }
@@ -122,26 +122,24 @@
     footer { display:flex; justify-content:space-between; padding-top:20px; border-top:1px solid rgba(239,238,232,.25); color:rgba(239,238,232,.7); }
     @media (max-width:760px) {
       body { font-size:16px; }
-      header { gap:12px; } header > a { white-space:nowrap; } header nav { gap:14px; } header .cap, header nav { font-size:11px; letter-spacing:.04em; }
+      header { gap:12px; } header > a { white-space:nowrap; } header nav { gap:10px; } header nav a { white-space:nowrap; } header .cap, header nav { font-size:11px; letter-spacing:.02em; }
       .row { grid-template-columns:1fr; grid-template-areas:"t" "d" "m"; gap:8px; }
       .award, .about, .about dl, .row .desc .facts { grid-template-columns:1fr; gap:4px; }
       .about dl dd { margin-bottom:10px; }
       .stats { padding-left:0; gap:24px; grid-template-columns:repeat(2,auto); }
       .games { grid-template-columns:1fr; }
-        .hero-photos::before { width:100%; bottom:40%; opacity:.3; }
+      .hero { min-height:0; }
+      .hero-bg { width:100%; bottom:40%; opacity:.3; }
+      .hero-text { max-width:none; }
+      .legend { display:none; }
       .project { grid-template-columns:1fr; }
       .pub { grid-template-columns:3ch 1fr; }
       .pub .tag { grid-column:2; }
     }
     /* Scroll reveals (only when JS + motion are allowed; html.js is set in <head>) */
-    .hero-photos { position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; /* feather the bottom so the parallax-shifted photo never hard-clips */
-      -webkit-mask-image:linear-gradient(#000 60%, transparent); mask-image:linear-gradient(#000 60%, transparent); }
-    .js :is(.sec-head, .row, .stats, .games, .pub, .award, .about .lede, .about dl, .hero h1, .hero-foot) {
+    .js :is(.sec-head, .row, .stats, .games, .pub, .award, .about .lede, .about dl) {
       opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d, 0ms); }
-    .js :is(.sec-head, .row, .stats, .games, .pub, .award, .about .lede, .about dl, .hero h1, .hero-foot).in { opacity:1; transform:none; }
-    .js .hero-photos { opacity:0; transform:scale(1.04); transition:opacity 1.6s ease, transform 2.4s cubic-bezier(.2,.7,.2,1); }
-    .js .hero-photos.in { opacity:1; transform:none; }
-    .js .hero-photos::before { transform:translateY(var(--py, 0)); will-change:transform; } /* parallax: photo lags the text by 25% */
+    .js :is(.sec-head, .row, .stats, .games, .pub, .award, .about .lede, .about dl).in { opacity:1; transform:none; }
     .js .sec-head { position:relative; border-bottom-color:transparent; }
     .js .sec-head::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:var(--ink); transform:scaleX(0); transform-origin:left; transition:transform 1.2s cubic-bezier(.7,0,.2,1) calc(var(--d, 0ms) + .15s); }
     .js .sec-head.in::after { transform:none; }
@@ -151,24 +149,30 @@
 <body>
   <header>
     <a class="cap" href="#">Ethan Ge</a>
-    <nav class="cap"><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a><a href="assets/ethan-ge-resume.pdf" target="_blank" rel="noopener">Resume ↗︎</a></nav>
+    <nav class="cap"><a href="#research">Publications</a><a href="#about">About</a><a href="#contact">Contact</a><a href="assets/ethan-ge-resume.pdf" target="_blank" rel="noopener">Resume ↗︎</a></nav>
   </header>
   <main>
     <section class="hero">
-      <div class="hero-photos" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-text">
-        <h1>Making sense<br>of the <em>unseen.</em></h1>
-        <div class="hero-foot">
-          <div class="intro"><span class="cap">Undergraduate @ UCLA ’27</span><p>Electrical engineer interested in wireless, sensing, and machine learning.</p><p class="advisor"><a href="https://wireless.ee.ucla.edu/">Wireless Lab at UCLA ↗︎</a></p></div>
-          <div class="legend cap">RemoteRF · UCLA deployment</div>
+        <div class="hero-top">
+          <img class="headshot" src="assets/headshot.jpg" alt="Ethan Ge" />
+          <div>
+            <span class="cap kicker">Electrical Engineering · UCLA ’27</span>
+            <h1>Ethan Ge</h1>
+          </div>
         </div>
+        <p class="lead">I'm an Electrical Engineering undergrad at UCLA, where I do research in <a href="https://wireless.ee.ucla.edu/" target="_blank" rel="noopener">Prof. Ian Roberts's lab</a>.</p>
+        <p class="lead">I'm interested in where wireless hardware, sensing, and machine learning meet.</p>
       </div>
+      <div class="legend cap">RemoteRF · UCLA deployment</div>
+      <span class="scroll-cue" aria-hidden="true">↓</span>
     </section>
 
     <section class="sec" id="research">
-      <div class="sec-head"><h2>Research</h2><span>2024–Present</span></div>
+      <div class="sec-head"><h2>Publications</h2></div>
 
-      <div class="project">
+      <div class="project" id="remoterf">
         <a class="shot" href="assets/posters/remoterf-poster.pdf" target="_blank" rel="noopener">
           <img src="assets/posters/remoterf-preview.jpg" alt="Poster: RemoteRF, an Open-Source, Shared Global Testbed for Wireless Sensing and Communication" loading="lazy" />
           <span class="cap">Poster PDF ↗︎</span>
@@ -176,7 +180,7 @@
         <div class="info">
           <span class="cap"><a href="https://remoterf.net" target="_blank" rel="noopener">remoterf.net ↗︎</a></span>
           <h3>RemoteRF</h3>
-          <p><strong class="role">Creator and lead engineer.</strong><br>An open-source testbed that lets anyone, anywhere, run experiments on real radios, sensors, and lab equipment. Architected, shipped, and scaled from zero to production infrastructure that has run 24/7 since 2024. Built into every UCLA communications course and used by researchers and educators around the globe.</p>
+          <p><strong class="role">Creator and lead engineer.</strong><br>An open-source platform for running real radio experiments remotely. Built it end to end, from the radio hardware and lab instrumentation to the production backend. Grew it from five radios on a USB hub into 24/7 infrastructure across 31 devices, from USRPs to phased arrays and radars, now built into UCLA's wireless courses. Designed the RPC architecture, scheduling, and RF safety limits, shipped the Python client on PyPI, and extended it to partner universities.</p>
           <div class="stats" aria-label="RemoteRF usage">
             <div><b data-rrf="accounts">230+</b><span>users</span></div>
             <div><b data-rrf="reservations">8,400+</b><span>reservations</span></div>
@@ -204,7 +208,7 @@
           </div>
         </div>
       </div>
-      <div class="project">
+      <div class="project" id="beam">
         <a class="shot" href="assets/posters/steer-rl-poster.pdf" target="_blank" rel="noopener">
           <img src="assets/posters/steer-rl-preview.jpg" alt="Poster: Learned Beam Refinement for Full-Duplex Wireless Communication Systems" loading="lazy" />
           <span class="cap">Poster PDF ↗︎</span>
@@ -285,7 +289,6 @@
       <dl>
         <dt class="cap">Now</dt><dd>Electrical engineering at UCLA, expected 2027; undergraduate researcher in WirelessLab@UCLA with Prof. Ian Roberts</dd>
         <dt class="cap">Next</dt><dd>Wireless and sensing systems that learn from real experiments rather than simulations, and making the AI systems that run those experiments more trustworthy</dd>
-        <dt class="cap">Teaching</dt><dd>Taught wireless labs to 28 high-school students in UCLA's COSMOS program. Several bought radios of their own afterward and kept sending me results.</dd>
       </dl>
     </section>
   </main>
@@ -295,12 +298,12 @@
     <footer class="cap"><span>© 2026 Ethan Ge</span><a href="#">Top ↑</a></footer>
   </section>
   <script>
-    const heroPhotos = document.querySelector('.hero-photos');
-    const tint = () => {
-      document.documentElement.classList.toggle('dark-edge', scrollY > innerHeight);
-      if (scrollY < innerHeight) heroPhotos.style.setProperty('--py', scrollY * .25 + 'px');
-    };
+    const tint = () => document.documentElement.classList.toggle('dark-edge', scrollY > innerHeight);
     tint(); addEventListener('scroll', tint, { passive: true });
+    // Show the scroll arrow only when the Publications heading starts below the fold.
+    const cue = document.querySelector('.scroll-cue'), pubs = document.querySelector('#research h2');
+    const cueCheck = () => { cue.hidden = pubs.getBoundingClientRect().top + scrollY < innerHeight * .8; };
+    cueCheck(); addEventListener('resize', cueCheck);
     // Live RemoteRF totals, computed like remoterf.net: Global's live stats plus the frozen pre-Global totals (2025-03-28 to 2026-08-31). Shown floored to 2 significant figures.
     fetch('https://global.remoterf.net/stats.json').then(r => r.json()).then(({ totals: t }) => {
       const pre = { accounts: 213, reservations: 6740, reserved_hours: 3495.5 };
@@ -326,7 +329,7 @@
           if (e.target.matches('.stats, .games')) e.target.querySelectorAll('b').forEach(countUp);
         });
       }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.hero-photos, .hero h1, .hero-foot, .sec-head, .row, .stats, .games, .pub, .award, .about .lede, .about dl').forEach(el => io.observe(el));
+      document.querySelectorAll('.sec-head, .row, .stats, .games, .pub, .award, .about .lede, .about dl').forEach(el => io.observe(el));
     }
   </script>
 </body>
