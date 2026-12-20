@@ -30,14 +30,11 @@
     header { position:absolute; inset:0 0 auto; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:24px var(--pad); }
     header nav { display:flex; gap:clamp(16px,3vw,36px); }
     header nav a:hover { color:var(--accent); }
-    .hero { position:relative; overflow:hidden; min-height:min(84svh,820px); display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; align-items:end; padding:clamp(112px,16vh,168px) var(--pad) clamp(56px,9vh,96px); }
+    .hero { position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; align-items:end; padding:clamp(112px,16vh,168px) var(--pad) clamp(40px,6vh,64px); }
     /* RemoteRF rack photo as a feathered, desaturated backdrop on the right */
     .hero-bg { position:absolute; top:0; bottom:0; right:0; width:60%; pointer-events:none; background:url(assets/remoterf-rack.jpg) 0% 75% / 110% auto no-repeat; filter:grayscale(1) contrast(1.15); opacity:.32; mix-blend-mode:multiply;
       -webkit-mask-image:radial-gradient(ellipse 48% 52% at 58% 46%, #000 15%, transparent 100%); mask-image:radial-gradient(ellipse 48% 52% at 58% 46%, #000 15%, transparent 100%); }
     .hero-text { position:relative; z-index:1; max-width:min(34em, 55%); }
-    .legend { position:absolute; right:var(--pad); bottom:calc(clamp(16px,3vh,32px) + 11px); z-index:1; font-size:11px; color:var(--muted); }
-    .scroll-cue { position:absolute; left:50%; bottom:clamp(16px,3vh,32px); z-index:1; display:grid; place-items:center; width:36px; height:36px; margin-left:-18px; color:var(--muted); opacity:.45; font-size:14px; pointer-events:none; }
-    .scroll-cue[hidden] { display:none; }
     .hero-top { display:flex; align-items:center; gap:clamp(20px,3vw,36px); margin-bottom:clamp(24px,3vw,36px); }
     .hero .kicker { display:block; color:var(--accent); margin-bottom:12px; }
     h1 { font:400 clamp(52px,6vw,96px)/.92 'Instrument Serif',serif; letter-spacing:-.03em; margin:0; }
@@ -47,9 +44,11 @@
     .hero .lead a:hover { text-decoration-color:currentColor; }
     .headshot { flex:none; display:block; width:clamp(88px,10vw,136px); aspect-ratio:1; object-fit:cover; border-radius:50%; }
     .sec { padding:clamp(48px,6vw,80px) var(--pad) 0; }
+    #research { padding-top:clamp(12px,2vw,28px); } /* sits right under the hero photo, whose caption is in its header row */
     .sec-head { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--ink); padding-bottom:12px; margin-bottom:8px; }
     .sec-head h2 { font:400 clamp(34px,4vw,48px)/1 'Instrument Serif',serif; letter-spacing:-.02em; margin:0; }
     .sec-head span { color:var(--muted); font-size:14px; }
+    .sec-head .legend { font-size:11px; } /* caption for the hero's rack photo, which fades out just above it */
     .row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); grid-template-areas:"t d" "m d"; grid-template-rows:auto 1fr; gap:6px 32px; padding:28px 0; border-bottom:1px solid var(--line); }
     .row h3 { grid-area:t; font:400 clamp(28px,3vw,38px)/1.05 'Instrument Serif',serif; letter-spacing:-.01em; margin:0; transition:color .2s; }
     .row p { grid-area:d; margin:0; color:var(--muted); max-width:58ch; }
@@ -93,6 +92,20 @@
     .project .shot:hover img { transform:translateY(-6px); box-shadow:0 30px 50px -28px rgba(69,79,26,.5); }
     .project .shot .cap { display:block; margin-top:12px; color:var(--accent); }
     .project .info > .cap { color:var(--muted); }
+    /* RemoteRF rig clip: camera footage with the measured beam pattern drawn under it */
+    .rig { margin:clamp(32px,4vw,48px) 0 0; }
+    .rig-frame { position:relative; aspect-ratio:480/310; overflow:hidden; background:#2a2d2b; box-shadow:0 18px 40px -26px rgba(23,26,25,.5); }
+    /* square footage on the left, fading into the dark panel the beam plot sits on */
+    .rig-video { position:absolute; top:0; left:-6%; height:100%; width:auto; aspect-ratio:1; object-fit:cover; -webkit-mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,.5) 88%,transparent 100%); mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,.5) 88%,transparent 100%); } /* full frame so the rig's base LEDs stay in view */
+    .rig-beam { position:absolute; inset:0; width:100%; height:100%; font-family:'Inter Tight',system-ui,sans-serif; }
+    .rig-beam .grid { fill:none; stroke:rgba(255,255,255,.16); stroke-width:1; }
+    .rig-beam .tick { fill:rgba(255,255,255,.5); font-size:10px; text-anchor:middle; font-variant-numeric:tabular-nums; }
+    .rig-beam .lbl { fill:rgba(255,255,255,.55); font-size:9.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+    .rig-beam .val { fill:#f3f2ec; font-size:21px; font-variant-numeric:tabular-nums; }
+    .rig-beam .lobe { fill:var(--chart); fill-opacity:.2; stroke:var(--chart); stroke-width:1.6; stroke-linejoin:round; }
+    .rig-beam .peak { stroke:rgba(255,255,255,.65); stroke-width:1; stroke-dasharray:3 3; }
+    .rig-beam .trail { fill:var(--chart); }
+    .rig .cap { display:block; margin-top:12px; color:var(--muted); }
     .project .info > .cap a:hover { color:var(--accent); }
     .project h3 { font:400 clamp(34px,4vw,52px)/1 'Instrument Serif',serif; letter-spacing:-.02em; margin:14px 0 18px; }    .project .info > p { margin:0 0 24px; color:var(--muted); max-width:60ch; }
     .project .stats { margin:0 0 28px; padding:0; border:0; grid-template-columns:repeat(3,auto); justify-content:start; gap:40px; }
@@ -165,18 +178,25 @@
         <p class="lead">I'm an Electrical Engineering undergrad at UCLA, where I do research in <a href="https://wireless.ee.ucla.edu/" target="_blank" rel="noopener">Prof. Ian Roberts's lab</a>.</p>
         <p class="lead">I'm interested in where wireless hardware, sensing, and machine learning meet.</p>
       </div>
-      <div class="legend cap">RemoteRF · UCLA deployment</div>
-      <span class="scroll-cue" aria-hidden="true">↓</span>
     </section>
 
     <section class="sec" id="research">
-      <div class="sec-head"><h2>Publications</h2></div>
+      <div class="sec-head"><h2>Publications</h2><span class="legend cap">RemoteRF · UCLA deployment</span></div>
 
       <div class="project" id="remoterf">
+        <div class="media">
         <a class="shot" href="assets/posters/remoterf-poster.pdf" target="_blank" rel="noopener">
           <img src="assets/posters/remoterf-preview.jpg" alt="Poster: RemoteRF, an Open-Source, Shared Global Testbed for Wireless Sensing and Communication" loading="lazy" />
           <span class="cap">Poster PDF ↗︎</span>
         </a>
+        <figure class="rig">
+          <div class="rig-frame">
+            <video class="rig-video" src="assets/remoterf-rig.mp4" poster="assets/remoterf-rig.jpg" muted loop playsinline preload="metadata" aria-label="A CN0566 phased array panning back and forth on its gimbal"></video>
+            <svg class="rig-beam" viewBox="0 0 480 310" role="img" aria-label="Receive beam pattern measured at each gimbal position in the same run"></svg>
+          </div>
+          <figcaption class="cap">Recorded on the UCLA deployment</figcaption>
+        </figure>
+        </div>
         <div class="info">
           <span class="cap"><a href="https://remoterf.net" target="_blank" rel="noopener">remoterf.net ↗︎</a></span>
           <h3>RemoteRF</h3>
@@ -300,10 +320,6 @@
   <script>
     const tint = () => document.documentElement.classList.toggle('dark-edge', scrollY > innerHeight);
     tint(); addEventListener('scroll', tint, { passive: true });
-    // Show the scroll arrow only when the Publications heading starts below the fold.
-    const cue = document.querySelector('.scroll-cue'), pubs = document.querySelector('#research h2');
-    const cueCheck = () => { cue.hidden = pubs.getBoundingClientRect().top + scrollY < innerHeight * .8; };
-    cueCheck(); addEventListener('resize', cueCheck);
     // Live RemoteRF totals, computed like remoterf.net: Global's live stats plus the frozen pre-Global totals (2025-03-28 to 2026-08-31). Shown floored to 2 significant figures.
     fetch('https://global.remoterf.net/stats.json').then(r => r.json()).then(({ totals: t }) => {
       const pre = { accounts: 213, reservations: 6740, reserved_hours: 3495.5 };
@@ -314,6 +330,43 @@
         b.textContent = b.dataset.v = (Math.floor(n / f) * f).toLocaleString('en-US') + '+';
       });
     }).catch(() => {});
+    // RemoteRF rig clip: draw the receive beam pattern measured at each gimbal step, in sync with the video.
+    (() => {
+      const video = document.querySelector('.rig-video'), svg = document.querySelector('.rig-beam');
+      const NS = 'http://www.w3.org/2000/svg', CX = 440, CY = 155, R = 140, FLOOR = -26, LEAD = .15, GLIDE = .55; // LEAD: gimbal moves this long (video s) before each sweep
+      const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return svg.appendChild(e); };
+      const pt = (deg, r) => [CX - r * R * Math.cos(deg * Math.PI / 180), CY + r * R * Math.sin(deg * Math.PI / 180)]; // fan opens to the left, toward the rig
+      const fmt = d => (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(Math.round(d)) + '°';
+      [1 / 3, 2 / 3, 1].forEach(r => { const [x0, y0] = pt(-60, r), [x1, y1] = pt(60, r); el('path', { class: 'grid', d: `M${x0},${y0} A${r * R},${r * R} 0 0 0 ${x1},${y1}` }); });
+      [-60, -30, 0, 30, 60].forEach(a => { const [x, y] = pt(a, 1), [tx, ty] = pt(a, 1.11); el('line', { class: 'grid', x1: CX, y1: CY, x2: x, y2: y }); el('text', { class: 'tick', x: tx, y: ty + 3 }, fmt(a)); });
+      el('text', { class: 'lbl', x: 464, y: 26, 'text-anchor': 'end' }, 'Gimbal'); const gVal = el('text', { class: 'val', x: 464, y: 50, 'text-anchor': 'end' }, '');
+      el('text', { class: 'lbl', x: 464, y: 266, 'text-anchor': 'end' }, 'Beam peak'); const bVal = el('text', { class: 'val', x: 464, y: 290, 'text-anchor': 'end' }, '');
+      const trail = [...Array(6)].map(() => el('circle', { class: 'trail', r: 2.2, opacity: 0 }));
+      const lobe = el('path', { class: 'lobe' }), peak = el('line', { class: 'peak', x1: CX, y1: CY });
+      fetch('assets/remoterf-rig.json').then(r => r.json()).then(({ angles: [a0, da, n], steps }) => {
+        const ang = Array.from({ length: n }, (_, i) => a0 + i * da);
+        const smooth = p => p.map((v, i) => (p[Math.max(0, i - 1)] + 2 * v + p[Math.min(n - 1, i + 1)]) / 4);
+        steps.forEach(s => { s.pk = ang[s.p.indexOf(Math.max(...s.p))]; for (let k = 0; k < 14; k++) s.p = smooth(s.p); }); // peak from raw data; smoothing only for drawing
+        const at = (t, lead = 0) => { let i = steps.length - 1; for (let k = 0; k < steps.length; k++) if (steps[k].t - lead <= t) i = k; return i; };
+        const draw = () => {
+          const t = video.currentTime, i = at(t, LEAD), cur = steps[i], prev = steps[(i + steps.length - 1) % steps.length];
+          const f = t < steps[0].t - LEAD ? 1 : Math.min(1, (t - cur.t + LEAD) / GLIDE), e = f * f * (3 - 2 * f); // glide from the previous step as the gimbal moves
+          const p = cur.p.map((v, k) => prev.p[k] + (v - prev.p[k]) * e);
+          lobe.setAttribute('d', 'M' + CX + ',' + CY + 'L' + p.map((v, k) => pt(ang[k], Math.max(0, Math.min(1, (v - FLOOR) / -FLOOR))).map(c => c.toFixed(1)).join(',')).join('L') + 'Z');
+          const pa = prev.pk + (cur.pk - prev.pk) * e, [x, y] = pt(pa, 1);
+          peak.setAttribute('x2', x); peak.setAttribute('y2', y);
+          trail.forEach((c, k) => { const s = steps[(i - k - 1 + steps.length) % steps.length], [tx, ty] = pt(s.pk, 1); c.setAttribute('cx', tx); c.setAttribute('cy', ty); c.setAttribute('opacity', (.55 * (1 - k / trail.length)).toFixed(2)); });
+          bVal.textContent = fmt(pa);
+          gVal.textContent = fmt(cur.az);
+          if (!video.paused) requestAnimationFrame(draw);
+        };
+        video.addEventListener('play', () => requestAnimationFrame(draw));
+        video.addEventListener('seeked', draw);
+        draw();
+      }).catch(() => {});
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.controls = true; return; }
+      new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause(), { threshold: .25 }).observe(video);
+    })();
     // Reveal blocks as they enter the viewport; items entering together stagger. RemoteRF numbers count up.
     if (document.documentElement.classList.contains('js')) {
       const countUp = b => {
